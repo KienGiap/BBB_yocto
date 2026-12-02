@@ -9,9 +9,10 @@ inherit core-image
 inherit extrausers
 
 
-IMAGE_ROOTFS_SIZE ?= "8192"
+IMAGE_ROOTFS_SIZE ?= "200"
 IMAGE_ROOTFS_EXTRA_SPACE:append = "${@bb.utils.contains("DISTRO_FEATURES", "systemd", " + 4096", "", d)}"
 
+VARIABLE = "Layer base (custom1)"
 # EXTRA_USERS_PARAMS = "\
 #     useradd -P 'password' user_name; \
 # "

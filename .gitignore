@@ -3,6 +3,7 @@ poky
 build-bbb/bitbake-cookerdaemon.log
 build-bbb/cache/*
 build-bbb/tmp/*
+build-bbb/tmp-glibc/*
 build-bbb/conf/conf-notes.txt
 build-bbb/conf/conf-summary.txt
 build-bbb/conf/templateconf.cfg

@@ -8,8 +8,7 @@ IMAGE_ROOTFS_SIZE ?= "204800"
 IMAGE_ROOTFS_MAXSIZE = "1048576"
 
 #add packages to custom-image recipe
-IMAGE_INSTALL:append = "dhcpcd \
-						iproute2 \
+IMAGE_INSTALL:append = " iproute2 \
 						iputils \
 						vim \
 						bash \
@@ -35,3 +34,7 @@ IMAGE_INSTALL:append = " i2c-tools \
 IMAGE_FEATURES:append = " ssh-server-dropbear \
 						debug-tweaks \
 						"
+IMAGE_INSTALL:append = " kernel-module-g-ether \
+                         kernel-module-usb-f-ecm \
+                         kernel-module-usb-f-ecm-subset \
+"

@@ -1,0 +1,13 @@
+[Unit]
+Description=Configure USB Ethernet gadget interface
+Requires=systemd-modules-load.service
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ip link set dev usb0 up
+ExecStart=/usr/sbin/ip address replace 192.168.7.2/24 dev usb0
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

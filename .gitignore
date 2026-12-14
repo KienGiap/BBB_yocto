@@ -1,5 +1,5 @@
 .vscode/settings.json
-poky
+poky/*
 build-bbb/bitbake-cookerdaemon.log
 build-bbb/cache/*
 build-bbb/tmp/*

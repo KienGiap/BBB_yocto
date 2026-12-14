@@ -1,0 +1,11 @@
+[Unit]
+Description= SSD1306 oled display init
+#After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/main_ssd1306
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

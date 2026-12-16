@@ -4,10 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-int ssd1315_open(void);
-void ssd1315_close(void);
-void ssd1315_init(void);
-void ssd1315_clear(void);
-void ssd1315_write_text(const char *text, int page, int col);
+int ssd1306_open(void);
+void ssd1306_close(void);
+void ssd1306_init(void);
+void ssd1306_clear(void);
+void ssd1306_write_text(const char *text, int page, int col);
 
 #endif

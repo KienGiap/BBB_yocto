@@ -1,0 +1,11 @@
+[Unit]
+Description= Demo build C and CPP together
+#After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/demo_cpp
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

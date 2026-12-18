@@ -7,5 +7,13 @@ Type=simple
 ExecStart=/usr/bin/demo_cpp
 Restart=on-failure
 
+# Enable UART log for std lib
+#ExecStartPre=/bin/stty -F /dev/ttyS0 115200 raw -echo
+StandardOutput=ttyS0
+StandardError=tty
+#TTYPath should be enable by default
+#TTYPath=/dev/ttyS0
+
+
 [Install]
 WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Configure UART1 serial settings
+Requires=dev-ttyS1.device
+After=dev-ttyS1.device
+
+[Service]
+Type=oneshot
+ExecStart=/bin/stty -F /dev/ttyS1 115200 cs8 -cstopb -parenb raw -echo
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

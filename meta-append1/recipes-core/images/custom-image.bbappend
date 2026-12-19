@@ -38,3 +38,4 @@ IMAGE_INSTALL:append = " kernel-module-g-ether \
                          kernel-module-usb-f-ecm \
                          kernel-module-usb-f-ecm-subset \
 "
+IMAGE_INSTALL:append = " uart1-setup usb0-network "

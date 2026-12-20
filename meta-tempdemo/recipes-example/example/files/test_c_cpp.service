@@ -10,8 +10,10 @@ Restart=on-failure
 
 StandardOutput=tty
 StandardError=tty
-TTYPath=/dev/ttyS1
+TTYPath=/dev/ttyS0
 
+#select UART port (UART0: debug pin, UART1: P24, P26)
+#TTYPath=/dev/ttyS1
 
 [Install]
 WantedBy=multi-user.target

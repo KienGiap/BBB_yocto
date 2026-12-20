@@ -1,0 +1,16 @@
+[Unit]
+Description= Demo consumer process
+After=producer.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/demo_consumer
+Restart=on-failure
+
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+
+
+[Install]
+WantedBy=multi-user.target

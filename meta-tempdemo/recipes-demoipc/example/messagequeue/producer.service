@@ -1,0 +1,16 @@
+[Unit]
+Description= Demo producer process
+After=procps.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/demo_producer
+Restart=on-failure
+
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+
+
+[Install]
+WantedBy=multi-user.target

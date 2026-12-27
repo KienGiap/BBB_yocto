@@ -1,7 +1,10 @@
 # Exercise 6: Enable and test UART1
 
-UART1 on the BeagleBone Black uses P9_24 (TX) and P9_26 (RX). DTS enables the
-controller and pin mux; Linux configures baud rate and framing at runtime.
+UART1 on the BeagleBone Black uses P9_24 (TX) and P9_26 (RX). 
+
+DTS enables the controller and pin mux
+
+Linux configures baud rate and framing at runtime.
 
 ## 1. Add UART1 to the kernel DTS
 
@@ -55,9 +58,9 @@ The kernel append already applies this patch:
 
 ## 2. Configure UART1 at boot with systemd
 
-UART settings are runtime TTY settings, not DTS properties. The one-shot unit
-is in `meta-custom1/recipes-core/uart1-setup/uart1-setup/uart1-setup.service`;
-its recipe installs and enables it. The image includes `uart1-setup`, and
+** UART settings are runtime TTY settings, not DTS properties. 
+
+The one-shot unit is in `meta-custom1/recipes-core/uart1-setup/uart1-setup/uart1-setup.service`; its recipe installs and enables it. The image includes `uart1-setup`, and
 `test_c_cpp.service` waits for it.
 
 The unit runs:
@@ -72,8 +75,6 @@ and no local echo.
 ## 3. Build and flash
 
 ```sh
-cd ~/Desktop/Yocto
-source poky/oe-init-build-env build-bbb
 bitbake custom-image
 ```
 
@@ -94,9 +95,9 @@ For `test_c_cpp.service`, expect `StandardOutput=tty` and
 
 ## 5. Send a UART test character
 
-Stop the application so it releases the UART. Connect P9_24 (BBB TX) to the
-USB-TTL adapter's RX, and connect GND to GND. Use a 3.3 V TTL adapter; do not
-connect its VCC. Set the PC serial terminal to 115200 8N1.
+Stop the application so it releases the UART. Connect P9_24(TX), P9_26 (RX) and connect GND.
+
+Set the PC serial terminal to 115200 8N1.
 
 ```sh
 systemctl stop test_c_cpp.service

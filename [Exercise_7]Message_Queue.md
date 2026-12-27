@@ -1,8 +1,8 @@
 # Exercise 7: POSIX Message Queues
 
-This exercise runs a producer and consumer on the BeagleBone Black. The
-producer sends text messages to the POSIX message queue `/message_mq`; the
-consumer receives and prints them.
+This exercise runs a producer and consumer on the BeagleBone Black. 
+- The Producer sends text messages to the POSIX message queue 
+- The Consumer receives and prints them.
 
 ## 1. POSIX message-queue API
 
@@ -17,33 +17,24 @@ consumer receives and prints them.
   exits if they are not unlinked. In this example, calls after an infinite
   loop are not reached.
 
-The queue settings in
-[`constant.h`](./meta-tempdemo/recipes-demoipc/example/messagequeue/constant.h)
-and the two programs use `QUEUE_SIZE` 128 and a maximum message size of 128
-bytes.
+## 2. Configure linux message-queue limits `99-user.conf`
 
-## 2. Configure message-queue limits with `99-user.conf`
+Linux limits the number and size of messages that a queue may hold. default is 10
 
-Linux limits the number and size of messages that a queue may hold. Configure
-limits at least as large as the values requested by the application. For this
-example, `fs.mqueue.msg_max` must be at least 128, and `msgsize_max` must be at
+Configure limits at least as large as the values requested by the application. 
+
+For this example, `fs.mqueue.msg_max` must be at least 128, and `msgsize_max` must be at
 least 128 bytes.
 
-The config file is
+- Step 1: Add config file(99- mean run last init): 
 [`meta-custom1/recipes-extended/procps/procps/99-user.conf`](./meta-custom1/recipes-extended/procps/procps/99-user.conf):
 
-```conf
-fs.mqueue.msg_max = 128
-fs.mqueue.msgsize_max = 65536
-fs.mqueue.queues_max = 1024
-```
 
-The
-[`procps_%.bbappend`](./meta-custom1/recipes-extended/procps/procps_%.bbappend)
+- Step 2: The [`procps_%.bbappend`](./meta-custom1/recipes-extended/procps/procps_%.bbappend)
 adds the file to the `procps` recipe and installs it under
 `${sysconfdir}/sysctl.d`:
 
-```bitbake
+```
 SRC_URI += "file://99-user.conf"
 
 do_install:append() {
@@ -59,26 +50,23 @@ target. The installed file therefore appears in the image at
 configuration there and applies the settings to the kernel's `/proc/sys`
 values.
 
-To include the config in the image, build and deploy the image as usual:
+- Step 3: To include the config in the image, build and deploy the image as usual:
 
 ```sh
-cd ~/Desktop/Yocto
-source poky/oe-init-build-env build-bbb
 bitbake custom-image
 ```
-
-After booting the updated image, verify and apply the settings on the board:
-
+check if apply success or not
 ```sh
 cat /etc/sysctl.d/99-user.conf
 sysctl --system
 sysctl fs.mqueue.msg_max fs.mqueue.msgsize_max fs.mqueue.queues_max
 ```
 
-`sysctl --system` applies the config immediately; `systemd-sysctl` applies it
-automatically during boot.
+`sysctl --system` Applies the config immediately; 
 
-## 3. Reload and restart the services
+`systemd-sysctl` Applies it automatically during boot.
+
+## 3. (Optional) Reload and restart the services
 
 To view application output with `journalctl`, set these options in both
 [`producer.service`](./meta-tempdemo/recipes-demoipc/example/messagequeue/producer.service)
@@ -105,3 +93,6 @@ journalctl -f -u producer -u consumer
 `daemon-reload` rereads service-unit files; it does not apply sysctl settings.
 The restart runs the programs with the reloaded service configuration, and
 `journalctl -f` follows new log entries from both services.
+
+
+***BUG: first boot only print 2 lines but it keeps running in background, restart service will able to use program w/o problems

@@ -1,14 +1,14 @@
+
+**APPEND**: Due to some error, I added a service systemd to config final IPV4: files located at: meta-custom1/recipes-core/usb0-network/usb0-network/usb0-network.service 
+Right now I don't know why
+
 # BeagleBone Black USB networking
 
-This explains the USB/SSH-related source changes line by line, then gives the
-build, flash, and Mac connection steps. Unrelated packages already listed in
-the image append are not covered here.
+build, flash, and Mac connection steps.
 
 ## 1. Which kernel recipe gets the change?
 
-The build uses `MACHINE = "beaglebone-yocto"`. The
-[machine config](poky/meta-yocto-bsp/conf/machine/beaglebone-yocto.conf) selects
-the kernel provider and version:
+The build uses `MACHINE = "beaglebone-yocto"`.
 
 ```bitbake
 PREFERRED_PROVIDER_virtual/kernel ?= "linux-yocto"
@@ -24,7 +24,7 @@ PREFERRED_VERSION_linux-yocto ?= "6.6%"
   An append for a different provider, such as `linux-ti-staging`, would not
   change this selected kernel.
 
-## 2. Kernel append, line by line
+## 2. Kernel append
 
 Source: [linux-yocto_%.bbappend](meta-append1/recipes-kernel/linux/linux-yocto_%25.bbappend)
 
@@ -71,9 +71,7 @@ The original proposed fragment had more settings:
 | `CONFIG_NOP_USB_XCEIV=y` | Generic no-op USB transceiver helper | Already enabled. |
 | `CONFIG_AM335X_PHY_USB=y` | AM335x USB PHY support | Already enabled. |
 
-These settings are in the generated kernel config already, so repeating them
-in the fragment is unnecessary. The generated `.config` is a build output, not
-the file to edit:
+check below files for final result
 
 ```text
 build-bbb/tmp-glibc/work/beaglebone_yocto-oe-linux-gnueabi/linux-yocto/6.6.160+git/linux-beaglebone_yocto-standard-build/.config
@@ -96,11 +94,10 @@ IMAGE_INSTALL:append = " kernel-module-g-ether \
 - `kernel-module-g-ether` contains `g_ether.ko`, which creates the USB Ethernet
   gadget.
 - `kernel-module-usb-f-ecm` contains the ECM Ethernet gadget function.
-- `kernel-module-usb-f-ecm-subset` contains the CDC Ethernet subset function.
-- The `\` characters continue the quoted value onto the next line. The final
-  quote ends the appended package list.
 
-The function modules are separate from `g_ether`. `g_ether` can request them
+The function modules are separate from `g_ether`. 
+
+`g_ether` can request them
 dynamically when it starts; if they are missing, binding can fail with
 `-2` (`ENOENT`). They were explicitly installed because they were absent from
 the earlier image.
@@ -179,8 +176,6 @@ create the USB gadget interface by itself.
 Build the image:
 
 ```sh
-cd ~/Desktop/Yocto/poky
-source oe-init-build-env ~/Desktop/Yocto/build-bbb
 bitbake custom-image
 ```
 
@@ -190,10 +185,6 @@ kernel, device tree, and root filesystem are installed:
 ```text
 ~/Desktop/Yocto/build-bbb/tmp-glibc/deploy/images/beaglebone-yocto/custom-image-beaglebone-yocto.rootfs.wic
 ```
-
-Connect the 2021 MacBook Pro with M1 Pro to the BeagleBone's **mini-USB device
-port** using a data-capable USB-C-to-mini-USB cable or adapter. Do not use the
-BeagleBone's full-size USB host port.
 
 On macOS, open **System Settings → Network**, select the USB Ethernet service,
 then **Details → TCP/IP**. Set **Configure IPv4** to **Manually**:
@@ -210,3 +201,4 @@ ssh root@192.168.7.2
 ```
 
 On the board, `ip -4 addr show usb0` should show `192.168.7.2/24`.
+

@@ -1,40 +1,37 @@
-# Replace the SSD1306 process
+# Replace running process in rootfs
 
-These steps build the recipe and copy only the executable to the BeagleBone.
-They do not rebuild or flash the full image.
+These steps build the recipe and copy only the executable rootfs application to the BeagleBone.
 
+Don't need rebuild or flash the full image.
+
+Take **ssd1306display** as an example
 ## Sequence
 
 ```text
-+----------------------------+       +---------------------------+
-| Linux host                 |       | VM (separate network)     |
-| Set interface IP: .2       |       | Set interface IP: .1      |
-+-------------+--------------+       +---------------------------+
-              |
-              v
-     bitbake ssd1306display
-              |
-              v
-     $WORKDIR/image/usr/bin/
-           main_ssd1306
-              |
-          scp to BBB
-              v
-       BBB: /tmp/main_ssd1306
-              |
-          ssh + install
-              v
-       BBB: /usr/bin/main_ssd1306
-              |
-      systemctl restart
-              v
-        New process running
++---------------------+       
+|     Linux host      |
++---------------------+
+          |
+          v
+ 1. Rebuild only 1 recipe (bitbake <Recipes name>)
+          v
+ 2. copy workdir
+          v
+ 3. copy to BBB (use scp in this example )
+          v
+ 4. ssh + install
+          v
+          v
+ 5. Run systemctl restart
+          |
+          v
+  New process running
 ```
 
 ## 1. Configure the network
 
 On the Linux host:
-- enxdea05cf2e65c is the device name, token by ```ip link```
+- **enxdea05cf2e65c** is the device name, token by ```ip link```
 
 ```sh
 sudo ip link set enxdea05cf2e65c up
@@ -57,13 +54,9 @@ The BBB's `192.168.7.1` address is on its separate network.
 From the Yocto project directory:
 
 ```sh
-cd ~/Desktop/Yocto/poky
-source oe-init-build-env ~/Desktop/Yocto/build-bbb
 bitbake ssd1306display
 ```
-
-`bitbake ssd1306display` builds the display recipe. It reuses existing build
-outputs where possible; it does not flash the board.
+Build the only needed recipe
 
 ## 3. Get the recipe work directory
 
@@ -79,19 +72,23 @@ at `$WORKDIR/image/usr/bin/main_ssd1306`.
 
 ## 4. Copy the executable and restart the service
 
-Run these commands from the Linux host. `scp` copies the binary to the board;
-`install` replaces the installed executable with executable permissions.
-Restarting the service makes it run the new binary.
+Run these commands from the Linux host.
+
+ `scp` copies the binary to the board;
 
 ```sh
 scp "$WORKDIR/image/usr/bin/main_ssd1306" root@192.168.7.1:/tmp/main_ssd1306
+```
+`install` replaces the installed executable with executable permissions.
+Restarting the service makes it run the new binary.
+```
 ssh root@192.168.7.1 \
   'install -m 0755 /tmp/main_ssd1306 /usr/bin/main_ssd1306 &&
    systemctl restart display_oled.service'
 ```
-***Note: 
+*** Note: use sudo if needed
 
-same action: 
+Same action: 
 ```
 ps -aux | grep main_ssd1306
 

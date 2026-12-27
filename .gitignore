@@ -10,3 +10,5 @@ build-bbb/conf/templateconf.cfg
 build-bbb/downloads/*
 build-bbb/sstate-cache/*
 build-bbb/bitbake.lock
+.vscode/c_cpp_properties.json
+.vscode/launch.json
